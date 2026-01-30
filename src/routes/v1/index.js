@@ -1,9 +1,8 @@
-const express = require('express');
+import { Router } from "express";
+import infoRoutes from "./v1.routes.js";
 
-const { InfoController } = require('../../controllers');
+const router = Router();
 
-const router = express.Router();
+router.use("/info", infoRoutes);
 
-router.get('/info', InfoController.info);
-
-module.exports = router;
+export default router;
